@@ -1,0 +1,20 @@
+name: Valida Vulnerabilidade
+
+on:
+  pull_request:
+    types: [opened]
+    branches: ["**"]
+
+jobs:
+  valida-nome-do-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          if [[ "$TITLE" != octocat* ]]; then
+            exit 1
+          fi
