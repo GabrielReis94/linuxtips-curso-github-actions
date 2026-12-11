@@ -1,0 +1,18 @@
+name: Pipeline de Testes dos Arquivos Terraform
+
+on:
+  workflow_dispatch:
+
+jobs:
+  testa-terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Modifica o binário
+        run: chmod +x ./scripts/valida-tf.sh
+
+      - name: Chama o script
+        env:
+          TERRAFORM_VERSION: ${{ vars.TERRAFORM_VERSION }}
+        run: ./scripts/valida-tf.sh

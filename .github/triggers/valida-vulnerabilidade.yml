@@ -17,4 +17,9 @@ jobs:
         run: |
           if [[ "$TITLE" != octocat* ]]; then
             exit 1
+<<<<<<< HEAD:.github/triggers/valida-vulnerabilidade.yml
           fi
+=======
+          fi
+
+>>>>>>> ca9826d (melhora a segurança):.github/workflows/valida-vulnerabilidade.yml
